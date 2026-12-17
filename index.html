@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嘟嘟嘟選物店</title>
+  </head>
+  <body>
+    <!-- 網站導覽列 -->
+    <header>
+        <div class="wrap top">
+
+            <div class="brand">
+                嘟嘟嘟選物店
+                <span>｜日常選物</span>
+            </div>
+
+            <nav>
+                <button onclick="showPage('shop')">商品首頁</button>
+
+                <button onclick="showPage('cart')">
+                    購物車（<span id="cartCount">0</span>）
+                </button>
+
+                <button onclick="showPage('orders')">我的訂單</button>
+
+                <button onclick="showPage('admin')">管理後台</button>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="wrap">
+
+        <!-- 商品首頁 -->
+        <section id="shop" class="page active">
+
+            <div class="hero">
+                <h1>讓錢錢變成自己喜歡的事物</h1>
+                <p>簡單挑選喜歡的商品，享受生活中的小小美好!</p>
+            </div>
+
+            <h2>精選商品</h2>
+
+            <div id="productGrid" class="grid"></div>
+
+        </section>
+
+
+        <!-- 購物車 -->
+        <section id="cart" class="page">
+
+            <div class="hero">
+                <h1>購物車</h1>
+                <p>確認想購買的商品與數量。</p>
+            </div>
+
+            <div class="panel" id="cartContent"></div>
+
+        </section>
+
+
+        <!-- 結帳頁面 -->
+        <section id="checkout" class="page">
+
+            <div class="hero">
+                <h1>完成結帳</h1>
+                <p>請填寫收件資料。</p>
+            </div>
+
+            <div class="panel">
+
+                <div id="checkoutSummary"></div>
+
+                <label class="field">
+                    收件人
+                    <input id="buyerName" placeholder="王小明">
+                </label>
+
+                <label class="field">
+                    聯絡電話
+                    <input id="buyerPhone" placeholder="0912345678">
+                </label>
+
+                <label class="field">
+                    收件地址
+                    <input id="buyerAddress" placeholder="請輸入地址">
+                </label>
+
+                <label class="field">
+                    備註
+                    <textarea id="buyerNote" placeholder="選填"></textarea>
+                </label>
+
+                <button onclick="placeOrder()">
+                    確認訂單
+                </button>
+
+                <button class="secondary" onclick="showPage('cart')">
+                    返回購物車
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 我的訂單 -->
+        <section id="orders" class="page">
+
+            <div class="hero">
+                <h1>我的訂單</h1>
+                <p>查看已建立的訂單。</p>
+            </div>
+
+            <div class="panel" id="orderList"></div>
+
+        </section>
+
+
+        <!-- 管理後台 -->
+        <section id="admin" class="page">
+
+            <div class="hero">
+                <h1>管理後台</h1>
+                <p>管理商品、庫存與訂單。</p>
+            </div>
+
+            <!-- 新增商品 -->
+            <div class="panel">
+
+                <h2>新增商品</h2>
+
+                <div class="form-grid">
+
+                    <label class="field">
+                        商品名稱
+                        <input id="newName" placeholder="例如：帆布袋">
+                    </label>
+
+                    <label class="field">
+                        商品價格
+                        <input id="newPrice" type="number" placeholder="250">
+                    </label>
+
+                    <label class="field">
+                        庫存數量
+                        <input id="newStock" type="number" placeholder="10">
+                    </label>
+
+                    <label class="field">
+                        商品圖示
+                        <input id="newEmoji" placeholder="👜">
+                    </label>
+
+                </div>
+
+                <button onclick="addProduct()">新增商品</button>
+
+            </div>
+
+
+            <!-- 商品庫存管理 -->
+            <div class="panel">
+
+                <h2>商品與庫存管理</h2>
+
+                <div id="adminProducts"></div>
+
+            </div>
+
+
+            <!-- 訂單管理 -->
+            <div class="panel">
+
+                <h2>所有訂單</h2>
+
+                <div id="adminOrders"></div>
+
+            </div>
+
+            <button class="danger" onclick="resetDemo()">
+                恢復初始資料
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        嘟嘟嘟-you know how I
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>

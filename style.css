@@ -1,0 +1,399 @@
+html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
+:root {
+    --green: #8E79B8;
+    --green-dark: #57436F;
+    --cream: #F5F0FA;
+    --ink: #39313F;
+    --muted: #A99BB5;
+    --line: #E8DFF1;
+    --white: #FFFFFF;
+}
+
+
+/* 2. 所有元素的基本設定 */
+* {
+    box-sizing: border-box;
+}
+
+
+/* 3. 網頁整體 */
+body {
+    margin: 0;
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+
+/* 4. 按鈕、輸入框、文字框字體 */
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+
+/* 5. 一般按鈕 */
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: var(--green);
+    color: var(--white);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* 滑鼠移到按鈕 */
+button:hover {
+    background: var(--green-dark);
+}
+
+/* 無法使用的按鈕 */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 次要按鈕 */
+button.secondary {
+    background: var(--line);
+    color: var(--green-dark);
+}
+
+button.secondary:hover {
+    background: #DCD0E8;
+}
+
+/* 危險操作按鈕 */
+button.danger {
+    background: #B96B83;
+}
+
+button.danger:hover {
+    background: #98516A;
+}
+
+
+/* 6. 頁面上方導覽列 */
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* 網頁內容寬度 */
+.wrap {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+/* 導覽列排列 */
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+/* 品牌名稱 */
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--green-dark);
+}
+
+/* 品牌副標題 */
+.brand span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+/* 導覽按鈕 */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* 7. 首頁主視覺區 */
+.hero {
+    background: linear-gradient(
+        135deg,
+        #E8DFF1,
+        #F5F0FA
+    );
+    border-radius: 20px;
+    padding: 50px 30px;
+    margin: 28px 0;
+    text-align: center;
+}
+
+/* 主標題 */
+.hero h1 {
+    margin: 0 0 12px;
+    font-size: 36px;
+    color: var(--green-dark);
+}
+
+/* 主視覺說明文字 */
+.hero p {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* 區塊標題 */
+h2 {
+    color: var(--green-dark);
+    margin-top: 30px;
+}
+
+
+/* 8. 商品展示區 */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* 商品卡片 */
+.card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+/* 滑鼠移到商品卡片 */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(87, 67, 111, 0.10);
+}
+
+/* 商品圖片區 */
+.product-art {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        135deg,
+        #E8DFF1,
+        #F5F0FA
+    );
+    font-size: 48px;
+}
+
+/* 商品資訊 */
+.product-info {
+    padding: 16px;
+}
+
+/* 次要文字 */
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 商品價格 */
+.price {
+    color: var(--green-dark);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* 商品底部排列 */
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+
+/* 9. 頁面切換 */
+.page {
+    display: none;
+}
+
+/* 顯示目前選取的頁面 */
+.page.active {
+    display: block;
+}
+
+
+/* 10. 白色內容區塊 */
+.panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+
+/* 11. 購物車與訂單 */
+.cart-row,
+.order-row,
+.admin-product {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+/* 數量控制區 */
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 數量加減按鈕 */
+.qty button {
+    padding: 4px 10px;
+}
+
+/* 總金額 */
+.total {
+    text-align: right;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--green-dark);
+    margin-top: 20px;
+}
+
+
+/* 12. 表單區域 */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+/* 表單欄位 */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* 輸入框 */
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #FCFAFE;
+    color: var(--ink);
+    outline: none;
+}
+
+/* 輸入框點擊時 */
+.field input:focus,
+.field textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(142, 121, 184, 0.12);
+}
+
+/* 文字輸入區 */
+.field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* 13. 提示訊息 */
+.notice {
+    background: #F0EAF7;
+    color: var(--green-dark);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+}
+
+/* 空白內容提示 */
+.empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+}
+
+/* 庫存不足提示 */
+.stock-low {
+    color: #B96B83;
+    font-weight: bold;
+}
+
+/* 小型文字 */
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* 14. 頁尾 */
+footer {
+    text-align: center;
+    padding: 30px 0;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+
+/* 15. 手機版 RWD 響應式設計 */
+@media (max-width: 600px) {
+
+    /* 商品改為一欄 */
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 表單改為一欄 */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 導覽列改成直向排列 */
+    .top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* 主視覺標題縮小 */
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    /* 商品圖片高度調整 */
+    .product-art {
+        height: 150px;
+    }
+
+    /* 購物車與訂單允許換行 */
+    .cart-row,
+    .order-row,
+    .admin-product {
+        flex-wrap: wrap;
+    }
+
+}
